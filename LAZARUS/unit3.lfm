@@ -1,0 +1,81 @@
+object Form3: TForm3
+  Left = 403
+  Height = 281
+  Top = 191
+  Width = 460
+  Caption = 'Form3'
+  ClientHeight = 281
+  ClientWidth = 460
+  LCLVersion = '3.8.0.0'
+  object DBGrid3: TDBGrid
+    Left = 16
+    Height = 160
+    Top = 8
+    Width = 288
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'ID_манипуляции'
+        Width = 100
+        FieldName = 'ID_MANIPULATIONS'
+      end    
+      item
+        Title.Caption = 'Название манипуляции'
+        Width = 140
+        FieldName = 'NAME_MANIPULATIONS'
+      end>
+    DataSource = DataSource3
+    TabOrder = 0
+  end
+  object IBConnection3: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'E:\mdk\Kudryashova_zachet\KUDRYASHOVA_ZACHET.FDB'
+    KeepConnection = False
+    Password = 'nastkud1108'
+    Transaction = SQLTransaction3
+    UserName = 'SYSDBA'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 344
+    Top = 8
+  end
+  object SQLTransaction3: TSQLTransaction
+    Active = True
+    Database = IBConnection3
+    Left = 344
+    Top = 64
+  end
+  object SQLQuery3: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'ID_MANIPULATIONS'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'NAME_MANIPULATIONS'
+        DataType = ftString
+        Precision = -1
+        Size = 150
+      end>
+    Active = True
+    Database = IBConnection3
+    Transaction = SQLTransaction3
+    SQL.Strings = (
+      'SELECT * FROM Manipulations'
+      ''
+    )
+    Params = <>
+    Macros = <>
+    Left = 344
+    Top = 120
+  end
+  object DataSource3: TDataSource
+    DataSet = SQLQuery3
+    Left = 344
+    Top = 176
+  end
+end

@@ -1,0 +1,80 @@
+object Form2: TForm2
+  Left = 411
+  Height = 345
+  Top = 177
+  Width = 550
+  Caption = 'Form2'
+  ClientHeight = 345
+  ClientWidth = 550
+  LCLVersion = '3.8.0.0'
+  object DBGrid1: TDBGrid
+    Left = 16
+    Height = 160
+    Top = 8
+    Width = 352
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'ID_медсестры'
+        Width = 90
+        FieldName = 'ID_NURSE'
+      end    
+      item
+        Title.Caption = 'ФИО'
+        Width = 200
+        FieldName = 'FIO'
+      end>
+    DataSource = DataSource2
+    TabOrder = 0
+  end
+  object IBConnection2: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'E:\mdk\Kudryashova_zachet\KUDRYASHOVA_ZACHET.FDB'
+    KeepConnection = False
+    Password = 'nastkud1108'
+    Transaction = SQLTransaction2
+    UserName = 'SYSDBA'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 416
+    Top = 16
+  end
+  object SQLTransaction2: TSQLTransaction
+    Active = True
+    Database = IBConnection2
+    Left = 416
+    Top = 72
+  end
+  object SQLQuery2: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'ID_NURSE'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'FIO'
+        DataType = ftString
+        Precision = -1
+        Size = 150
+      end>
+    Active = True
+    Database = IBConnection2
+    Transaction = SQLTransaction2
+    SQL.Strings = (
+      'SELECT * FROM Nurse'
+    )
+    Params = <>
+    Macros = <>
+    Left = 416
+    Top = 128
+  end
+  object DataSource2: TDataSource
+    DataSet = SQLQuery2
+    Left = 416
+    Top = 184
+  end
+end

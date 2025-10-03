@@ -1,0 +1,110 @@
+object Form4: TForm4
+  Left = 357
+  Height = 286
+  Top = 116
+  Width = 685
+  Caption = 'Form4'
+  ClientHeight = 286
+  ClientWidth = 685
+  LCLVersion = '3.8.0.0'
+  object DBGrid1: TDBGrid
+    Left = 8
+    Height = 196
+    Top = 8
+    Width = 544
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'ID_выполнения'
+        Width = 100
+        FieldName = 'ID_EXECUTIONS'
+      end    
+      item
+        Title.Caption = 'ID_манипуляции'
+        Width = 100
+        FieldName = 'ID_MANIPULATIONS'
+      end    
+      item
+        Title.Caption = 'ID_пациента'
+        Width = 100
+        FieldName = 'ID_PATIENTA'
+      end    
+      item
+        Title.Caption = 'ID_медсестры'
+        Width = 100
+        FieldName = 'ID_NURSE'
+      end    
+      item
+        Title.Caption = 'Дата выполнения'
+        Width = 110
+        FieldName = 'EXECUTION_DATE'
+      end>
+    DataSource = DataSource4
+    TabOrder = 0
+  end
+  object IBConnection4: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'E:\mdk\Kudryashova_zachet\KUDRYASHOVA_ZACHET.FDB'
+    KeepConnection = False
+    Password = 'nastkud1108'
+    Transaction = SQLTransaction4
+    UserName = 'SYSDBA'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 592
+    Top = 16
+  end
+  object SQLTransaction4: TSQLTransaction
+    Active = True
+    Database = IBConnection4
+    Left = 592
+    Top = 71
+  end
+  object SQLQuery4: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'ID_EXECUTIONS'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ID_MANIPULATIONS'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ID_PATIENTA'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'ID_NURSE'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'EXECUTION_DATE'
+        DataType = ftDate
+        Precision = -1
+      end>
+    Active = True
+    Database = IBConnection4
+    Transaction = SQLTransaction4
+    SQL.Strings = (
+      'SELECT * FROM Executions'
+      ''
+    )
+    Params = <>
+    Macros = <>
+    Left = 592
+    Top = 127
+  end
+  object DataSource4: TDataSource
+    DataSet = SQLQuery4
+    Left = 592
+    Top = 183
+  end
+end
